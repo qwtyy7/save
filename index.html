@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sirf Aapke Liye, Simran</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --sf:-apple-system,'SF Pro Display','SF Pro Text','Helvetica Neue',Inter,sans-serif;
+  --rose:#ff2d78;--rose-mid:#ff6fa3;--rose-light:#ffb3cf;
+  --peach:#ff9f6b;--lav:#c084fc;
+  --text:#1a0a10;--text2:rgba(26,10,16,.55);--text3:rgba(26,10,16,.35);
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sf);overflow-x:hidden;background:#fce4ec;min-height:100vh}
+
+/* MESH BG */
+#mesh{position:fixed;inset:0;z-index:0;animation:ms 14s ease-in-out infinite alternate}
+@keyframes ms{
+  0%{background:
+    radial-gradient(ellipse 80% 60% at 18% 18%,rgba(255,182,213,.95) 0%,transparent 58%),
+    radial-gradient(ellipse 70% 70% at 82% 12%,rgba(196,181,253,.88) 0%,transparent 55%),
+    radial-gradient(ellipse 65% 80% at 12% 82%,rgba(255,210,226,.9) 0%,transparent 60%),
+    radial-gradient(ellipse 85% 55% at 88% 82%,rgba(255,210,170,.8) 0%,transparent 55%),
+    radial-gradient(ellipse 100% 100% at 50% 50%,rgba(255,245,250,1) 0%,rgba(252,228,236,1) 100%)}
+  40%{background:
+    radial-gradient(ellipse 90% 70% at 68% 14%,rgba(255,182,213,.9) 0%,transparent 58%),
+    radial-gradient(ellipse 75% 65% at 14% 32%,rgba(196,181,253,.82) 0%,transparent 55%),
+    radial-gradient(ellipse 70% 65% at 82% 72%,rgba(255,210,226,.85) 0%,transparent 60%),
+    radial-gradient(ellipse 65% 80% at 28% 88%,rgba(255,210,170,.75) 0%,transparent 55%),
+    radial-gradient(ellipse 100% 100% at 50% 50%,rgba(255,248,252,1) 0%,rgba(252,228,240,1) 100%)}
+  100%{background:
+    radial-gradient(ellipse 75% 80% at 32% 72%,rgba(255,182,213,.9) 0%,transparent 58%),
+    radial-gradient(ellipse 72% 75% at 78% 28%,rgba(196,181,253,.82) 0%,transparent 55%),
+    radial-gradient(ellipse 80% 65% at 8% 42%,rgba(255,210,226,.85) 0%,transparent 60%),
+    radial-gradient(ellipse 75% 65% at 82% 52%,rgba(255,210,170,.72) 0%,transparent 55%),
+    radial-gradient(ellipse 100% 100% at 50% 50%,rgba(255,242,248,1) 0%,rgba(252,225,238,1) 100%)}
+}
+
+canvas#ptcl{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.7}
+.jc{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.jf{position:absolute;bottom:-60px;font-size:var(--sz,18px);opacity:0;animation:jrise var(--d,14s) ease-in var(--dl,0s) infinite;filter:drop-shadow(0 2px 8px rgba(255,100,150,.3))}
+@keyframes jrise{0%{transform:translateY(0) rotate(0deg);opacity:0}6%{opacity:.85}80%{opacity:.35}100%{transform:translateY(-110vh) rotate(var(--r,270deg));opacity:0}}
+
+/* LOCK */
+#lock{
+  position:fixed;inset:0;z-index:9999;
+  display:flex;align-items:center;justify-content:center;
+  background:
+    radial-gradient(ellipse 70% 60% at 28% 28%,rgba(255,182,213,1) 0%,transparent 58%),
+    radial-gradient(ellipse 60% 70% at 76% 18%,rgba(196,181,253,.95) 0%,transparent 55%),
+    radial-gradient(ellipse 80% 60% at 58% 88%,rgba(255,210,170,.85) 0%,transparent 60%),
+    #fce4ec;
+  transition:opacity 1.4s cubic-bezier(.4,0,.2,1),transform 1.4s cubic-bezier(.4,0,.2,1);
+}
+#lock.out{opacity:0;transform:scale(1.07) translateY(-18px);pointer-events:none}
+.lb{position:absolute;border-radius:50%;filter:blur(44px);pointer-events:none;animation:bp var(--bp,7s) ease-in-out infinite alternate}
+@keyframes bp{0%{transform:scale(1) translate(0,0)}100%{transform:scale(1.18) translate(var(--bx,12px),var(--by,-12px))}}
+.lcard{
+  width:min(370px,88vw);padding:2.8rem 2.2rem 2.2rem;border-radius:32px;
+  text-align:center;position:relative;
+  background:rgba(255,255,255,.78);
+  backdrop-filter:blur(52px) saturate(2.1) brightness(1.12);
+  -webkit-backdrop-filter:blur(52px) saturate(2.1) brightness(1.12);
+  border:1.5px solid rgba(255,255,255,.96);
+  box-shadow:0 32px 80px rgba(255,45,120,.2),0 4px 16px rgba(255,255,255,.8) inset,0 -2px 0 rgba(255,200,220,.45) inset;
+}
+.lcard::before{content:'';position:absolute;inset:0;border-radius:32px;background:linear-gradient(160deg,rgba(255,255,255,.18) 0%,transparent 55%);pointer-events:none}
+.lico{
+  width:66px;height:66px;border-radius:21px;
+  background:linear-gradient(145deg,#ff6fa3,#ff2d78);
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 1.6rem;font-size:30px;
+  box-shadow:0 10px 28px rgba(255,45,120,.45),0 2px 4px rgba(255,255,255,.55) inset;
+}
+.ltitle{font-family:var(--sf);font-size:1.5rem;font-weight:700;color:var(--text);letter-spacing:-.025em;line-height:1.2;margin-bottom:.45rem}
+.lsub{font-size:.82rem;font-weight:500;color:var(--text2);margin-bottom:1.9rem;line-height:1.5}
+#ni{
+  width:100%;padding:.88rem 1.2rem;
+  background:rgba(255,255,255,.62);
+  border:1.5px solid rgba(255,255,255,.88);
+  border-radius:14px;
+  font-family:var(--sf);font-size:1rem;font-weight:500;
+  color:var(--text);text-align:center;letter-spacing:.05em;
+  outline:none;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 2px 8px rgba(255,45,120,.06),0 1px 3px rgba(255,255,255,.7) inset;
+  transition:border .35s,box-shadow .35s;margin-bottom:.88rem;
+}
+#ni::placeholder{color:rgba(26,10,16,.28);letter-spacing:.04em;font-weight:400}
+#ni:focus{border-color:rgba(255,100,150,.45);box-shadow:0 0 0 4px rgba(255,45,120,.1),0 1px 3px rgba(255,255,255,.7) inset}
+#ni.glow{border-color:rgba(255,45,120,.75);box-shadow:0 0 0 5px rgba(255,45,120,.16),0 0 26px rgba(255,100,150,.32),0 1px 3px rgba(255,255,255,.7) inset}
+#ni.err{animation:shk .4s ease}
+@keyframes shk{0%,100%{transform:translateX(0)}25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+.lbtn{
+  width:100%;padding:.9rem;
+  background:linear-gradient(145deg,#ff6fa3,#ff2d78);
+  border:none;border-radius:14px;
+  font-family:var(--sf);font-size:.95rem;font-weight:700;
+  color:#fff;letter-spacing:.015em;cursor:pointer;
+  box-shadow:0 10px 28px rgba(255,45,120,.38),0 2px 4px rgba(255,255,255,.4) inset;
+  transition:transform .15s,box-shadow .15s;
+}
+.lbtn:hover{transform:translateY(-1px);box-shadow:0 14px 36px rgba(255,45,120,.48),0 2px 4px rgba(255,255,255,.4) inset}
+.lbtn:active{transform:scale(.975)}
+#lmsg{margin-top:.9rem;font-size:.82rem;font-weight:500;color:rgba(255,45,120,.8);min-height:1.1em;opacity:0;transition:opacity .4s}
+#lmsg.on{opacity:1}
+
+/* MAIN */
+#main{position:relative;z-index:3;min-height:100vh;opacity:0;transition:opacity 1.6s ease .4s}
+#main.vis{opacity:1}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:2rem;position:relative}
+.hpill{
+  display:inline-flex;align-items:center;gap:.45rem;
+  padding:.38rem .95rem;border-radius:100px;
+  font-size:.72rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+  color:rgba(255,45,120,.9);
+  background:rgba(255,45,120,.1);
+  border:1px solid rgba(255,45,120,.22);
+  margin-bottom:1.8rem;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+}
+.hname{
+  font-family:var(--sf);
+  font-size:clamp(4.5rem,15vw,10rem);
+  font-weight:800;letter-spacing:-.045em;line-height:.92;
+  margin-bottom:1.4rem;
+}
+.hname span{
+  background:linear-gradient(135deg,#ff2d78 0%,#c084fc 48%,#ff9f6b 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:ng 4s ease-in-out infinite;
+}
+@keyframes ng{
+  0%,100%{filter:drop-shadow(0 0 18px rgba(255,45,120,.22))}
+  50%{filter:drop-shadow(0 0 55px rgba(255,45,120,.55)) drop-shadow(0 0 90px rgba(192,132,252,.32))}
+}
+.hsub{
+  font-size:clamp(.92rem,2.4vw,1.18rem);font-weight:400;
+  color:var(--text2);letter-spacing:-.01em;line-height:1.7;
+  max-width:360px;margin:0 auto 2.5rem;
+}
+.hsub em{font-style:normal;font-weight:600;color:rgba(255,45,120,.92)}
+.scue{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.45rem}
+.sline{width:1.5px;height:44px;background:linear-gradient(to bottom,rgba(255,45,120,.55),transparent);animation:slp 2.1s ease-in-out infinite}
+@keyframes slp{0%,100%{opacity:.4}50%{opacity:1}}
+.stxt{font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,45,120,.4)}
+
+/* SECTIONS */
+.sec{max-width:650px;margin:0 auto;padding:5rem 1.8rem;opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.4,0,.2,1),transform .9s cubic-bezier(.4,0,.2,1)}
+.sec.rev{opacity:1;transform:translateY(0)}
+.stag{display:inline-flex;align-items:center;gap:.4rem;font-size:.68rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,45,120,.6);margin-bottom:1.7rem}
+.stag::before{content:'';display:block;width:20px;height:1.5px;background:linear-gradient(to right,rgba(255,45,120,.6),rgba(255,45,120,.15));border-radius:1px}
+
+/* BODY TEXT */
+.bt{font-family:var(--sf);font-size:clamp(1.05rem,2.1vw,1.2rem);font-weight:600;line-height:1.88;color:var(--text);letter-spacing:-.012em}
+.bt p{margin-bottom:1.1em}
+.bt p:last-child{margin-bottom:0}
+.bt em{font-style:normal;font-weight:800;background:linear-gradient(90deg,#ff2d78,#c084fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.bt strong{font-weight:800;color:rgba(255,45,120,.92)}
+
+/* GLASS CARD */
+.gc{
+  border-radius:22px;padding:1.6rem 1.8rem;margin:1.8rem 0;position:relative;overflow:hidden;
+  background:rgba(255,255,255,.68);
+  backdrop-filter:blur(34px) saturate(1.9) brightness(1.1);
+  -webkit-backdrop-filter:blur(34px) saturate(1.9) brightness(1.1);
+  border:1.5px solid rgba(255,255,255,.92);
+  box-shadow:0 8px 32px rgba(255,45,120,.09),0 2px 8px rgba(255,255,255,.72) inset;
+}
+.gc::before{content:'';position:absolute;top:0;left:0;right:0;height:1.5px;background:linear-gradient(90deg,transparent,rgba(255,45,120,.38),rgba(192,132,252,.38),transparent)}
+.gc p{font-family:var(--sf);font-size:clamp(.98rem,2.1vw,1.16rem);font-weight:600;color:var(--text);line-height:1.82;letter-spacing:-.012em}
+
+/* UNIVERSE PILLS */
+.ugrid{display:flex;flex-direction:column;gap:.9rem;margin:1.6rem 0}
+.upill{
+  border-radius:18px;padding:1.25rem 1.4rem;
+  display:flex;align-items:flex-start;gap:.95rem;
+  background:rgba(255,255,255,.6);
+  backdrop-filter:blur(26px) saturate(1.7);-webkit-backdrop-filter:blur(26px) saturate(1.7);
+  border:1px solid rgba(255,255,255,.88);
+  box-shadow:0 4px 18px rgba(255,45,120,.07),0 1px 4px rgba(255,255,255,.62) inset;
+  transition:transform .22s,box-shadow .22s;
+}
+.upill:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(255,45,120,.12),0 1px 4px rgba(255,255,255,.62) inset}
+.pico{
+  width:36px;height:36px;border-radius:11px;flex-shrink:0;
+  background:linear-gradient(145deg,rgba(255,110,163,.22),rgba(255,45,120,.12));
+  border:1px solid rgba(255,100,150,.28);
+  display:flex;align-items:center;justify-content:center;font-size:16px;margin-top:1px;
+}
+.ptxt{font-family:var(--sf);font-size:.97rem;font-weight:600;line-height:1.75;color:var(--text);letter-spacing:-.005em}
+.ptxt em{font-style:normal;font-weight:800;color:rgba(255,45,120,.88)}
+
+/* DIVIDER */
+.div{display:flex;align-items:center;gap:1.1rem;max-width:380px;margin:0 auto;padding:.4rem 2rem}
+.dl{flex:1;height:.5px;background:linear-gradient(to right,transparent,rgba(255,45,120,.22),transparent)}
+.dh{font-size:.8rem;color:rgba(255,45,120,.55);animation:hb 2.2s ease-in-out infinite}
+@keyframes hb{0%,100%{transform:scale(1)}15%{transform:scale(1.45)}30%{transform:scale(1)}45%{transform:scale(1.22)}70%{transform:scale(1)}}
+
+/* FINALE */
+.finale{min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:3rem 2rem;position:relative}
+.fcard{
+  border-radius:36px;padding:3.5rem 2.8rem;max-width:500px;width:100%;
+  background:rgba(255,255,255,.75);
+  backdrop-filter:blur(55px) saturate(2.3) brightness(1.14);
+  -webkit-backdrop-filter:blur(55px) saturate(2.3) brightness(1.14);
+  border:2px solid rgba(255,255,255,.97);
+  box-shadow:0 44px 110px rgba(255,45,120,.22),0 8px 24px rgba(255,255,255,.72) inset,0 -2px 0 rgba(255,200,220,.5) inset;
+  position:relative;overflow:hidden;
+}
+.fcard::before{content:'';position:absolute;inset:0;border-radius:36px;background:linear-gradient(150deg,rgba(255,255,255,.18) 0%,transparent 58%);pointer-events:none}
+.flove{
+  font-family:var(--sf);
+  font-size:clamp(2.5rem,7vw,4.5rem);
+  font-weight:800;letter-spacing:-.04em;line-height:1.05;
+  background:linear-gradient(135deg,#ff2d78 0%,#c084fc 44%,#ff9f6b 90%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  opacity:0;transform:scale(.88) translateY(22px);
+  transition:opacity 1.7s cubic-bezier(.4,0,.2,1),transform 1.7s cubic-bezier(.4,0,.2,1);
+  filter:drop-shadow(0 0 32px rgba(255,45,120,.28));
+}
+.flove.r{opacity:1;transform:scale(1) translateY(0)}
+.femo{font-size:2.8rem;margin:1.1rem 0;opacity:0;transform:scale(.4);display:block;transition:opacity 1s ease .65s,transform 1s cubic-bezier(.34,1.56,.64,1) .65s}
+.femo.r{opacity:1;transform:scale(1)}
+.fsub{font-family:var(--sf);font-size:clamp(.88rem,2vw,1.08rem);font-weight:500;color:var(--text2);letter-spacing:-.01em;opacity:0;transition:opacity 1.2s ease 1.05s;margin-bottom:.4rem}
+.fsub.r{opacity:1}
+.fsign{font-family:var(--sf);font-size:.76rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:rgba(255,45,120,.38);opacity:0;transition:opacity 1.2s ease 1.5s;margin-top:1.5rem}
+.fsign.r{opacity:1}
+
+body.pulse #main{animation:pp .5s ease}
+@keyframes pp{0%,100%{filter:brightness(1)}50%{filter:brightness(1.05) saturate(1.1)}}
+
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(255,45,120,.18);border-radius:10px}
+
+#abadge{
+  position:fixed;bottom:1.5rem;right:1.5rem;z-index:100;
+  width:46px;height:46px;border-radius:15px;
+  display:none;align-items:center;justify-content:center;
+  font-size:1.25rem;cursor:pointer;
+  background:rgba(255,255,255,.72);
+  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  border:1.5px solid rgba(255,255,255,.92);
+  box-shadow:0 4px 18px rgba(255,45,120,.14);
+  transition:transform .15s;
+}
+#abadge:hover{transform:scale(1.06)}
+@media(max-width:480px){.sec{padding:3.2rem 1.1rem}.gc{padding:1.2rem 1.3rem}.fcard{padding:2.4rem 1.6rem}}
+</style>
+</head>
+<body>
+<div id="mesh"></div>
+<canvas id="ptcl"></canvas>
+<div class="jc" id="jc"></div>
+<audio id="bgm" loop><source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg"></audio>
+<div id="abadge" onclick="toggleM()">🎵</div>
+
+<!-- LOCK -->
+<div id="lock">
+  <div class="lb" style="width:230px;height:230px;background:rgba(255,182,213,.75);top:-70px;left:-70px;--bp:7s;--bx:28px;--by:18px"></div>
+  <div class="lb" style="width:190px;height:190px;background:rgba(196,181,253,.7);bottom:-50px;right:-50px;--bp:9s;--bx:-22px;--by:-28px"></div>
+  <div class="lb" style="width:150px;height:150px;background:rgba(255,210,170,.65);bottom:22%;left:8%;--bp:8s;--bx:16px;--by:22px"></div>
+  <div class="lcard">
+    <div class="lico">🌸</div>
+    <h1 class="ltitle">Ek khaas jagah</h1>
+    <p class="lsub">Yeh letter sirf ek khaas insaan ke liye hai.<br>Apna Code Word likhiye aur andar aayiye.</p>
+    <input type="text" id="ni" placeholder="Code Word" autocomplete="off"/>
+    <button class="lbtn" onclick="tryU()">Darwaza Khole →</button>
+    <p id="lmsg">Only for someone special ❤️</p>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div id="main">
+  <section class="hero">
+    <div>
+      <div class="hpill">🌸 Dil ki awaaz</div>
+      <h1 class="hname"><span>Simran</span></h1>
+      <p class="hsub">Aap woh jagah hain jahan mera dil<br><em>sukoon pata hai</em></p>
+      <div class="scue"><div class="sline"></div><span class="stxt">Aage padhiye</span></div>
+    </div>
+  </section>
+
+  <section class="sec" data-r>
+    <div class="stag">Pehli baat</div>
+    <div class="bt">
+      <p>Meri pyaari Simran,</p>
+      <p>Aaj main aapko kuch kehna chahta hoon.. kuch jo shayad main zyada der se kehna chahta tha. Aap aksar apne past ke baare mein sochti hain, aur main dekh sakta hoon ki woh soch aapko andar se takleef deti hai. Aap sochti hain, <em>"kash aisa na hua hota."</em></p>
+      <p>Aaj main aapko ek alag nazar se woh sab dikhana chahta hoon.</p>
+    </div>
+  </section>
+
+  <div class="div"><div class="dl"></div><span class="dh">❤</span><div class="dl"></div></div>
+
+  <section class="sec" data-r>
+    <div class="stag">Universe Ka Shukriya</div>
+    <div class="bt">
+      <p>Ek baar socho..  agar aapki zindagi mein ek bhi cheez alag hoti.. ek bhi raat, ek bhi mod, ek bhi faaisla.. toh kya hum yahan hote? Kya hum <strong>hum</strong> bante?</p>
+    </div>
+    <div class="gc">
+      <p>"Jab do log milte hain is poori duniya mein sirf ek doosre se.. toh iska matlab hai unka poora safar ek hi direction mein tha. Har dard, har lamha.. ek dhaga tha jo silta raha.. tab tak jab tak hum ek nahi ho gaye."</p>
+    </div>
+    <div class="bt"><p>Aapka past aapko todne ke liye nahi aaya. <em>Woh aapko yahan laane ke liye aaya.</em></p></div>
+  </section>
+
+  <div class="div"><div class="dl"></div><span class="dh">❤</span><div class="dl"></div></div>
+
+  <section class="sec" data-r>
+    <div class="stag">Logic se samjhiye</div>
+    <div class="ugrid">
+      <div class="upill">
+        <div class="pico">🦋</div>
+        <div class="ptxt">Ek scientist ne kaha.. <em>Brazil mein ek titli ke pankh hilane se Texas mein toofan aa sakta hai.</em> Yahi butterfly effect hai. Aapki zindagi ka ek bhi lamha badal jaata.. aur woh toofan kabhi nahi aata. Hum kabhi nahi milte.</div>
+      </div>
+      <div class="upill">
+        <div class="pico">🧩</div>
+        <div class="ptxt">Ek puzzle socho.. jab tak ek bhi piece galat jagah hai, tasveer adhoori lagti hai. <em>Par jab sab apni jagah aa jaate hain.. tasveer kitni khoobsurat lagti hai.</em> Aapka past woh scattered pieces the.</div>
+      </div>
+      <div class="upill">
+        <div class="pico">🌊</div>
+        <div class="ptxt">Nadiyaan seedhi nahi chalti. Woh pathar se takraati hain, mod leti hain.. aur tab jaake samundar tak pahunchti hain. <em>Aap woh nadi hain. Main woh samundar.</em> Har woh takkar hona zaroori tha.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="div"><div class="dl"></div><span class="dh">❤</span><div class="dl"></div></div>
+
+  <section class="sec" data-r>
+    <div class="stag">Ab aage</div>
+    <div class="bt">
+      <p>Isliye, meri jaan.. ab past ko badalne ke baare mein sochna chhod dein. Kyunki agar woh badal jaata.. <em>toh aap badal jaatein. Main badal jaata. Aur hum.. hum nahi reh jaate.</em></p>
+      <p>Aapka har dard, har galti, har aansoo.. woh sab <strong>ek ek kadam the meri taraf.</strong> Universe ne poori mehanat se, ek ek cheez sahi jagah rakh ke aapko yahan pahunchaya.</p>
+      <p>Aaj raat jab bhi koi purani yaad aaye.. haath apne dil pe rakhiyega aur andar se sirf itna boliyega:</p>
+    </div>
+    <div class="gc">
+      <p>"Shukriya. Tune mujhe toda... par teri wajah se main uske paas pahunchi jo mera tha."</p>
+    </div>
+    <div class="bt"><p>Kyunki Simran · <em>aap meri thi. Aap meri hain.</em> Aur yeh sab hona zaroori tha, taaki hum ho sakein.</p></div>
+  </section>
+
+  <section class="finale" id="fin">
+    <div class="fcard">
+      <div class="flove" id="fl">I Love You</div>
+      <span class="femo" id="fe">❤️</span>
+      <p class="fsub" id="fs">Aapka · hamesha aur hamesha</p>
+      <p class="fsign" id="fg">Simran × Sachin · Soul Connection ∞</p>
+    </div>
+  </section>
+</div>
+
+<script>
+var unlocked=false,musicOn=false;
+document.getElementById('ni').addEventListener('keydown',function(e){if(e.key==='Enter')tryU()});
+function tryU(){
+  var i=document.getElementById('ni'),v=i.value.trim().toLowerCase(),m=document.getElementById('lmsg');
+  if(v==='sasim'){
+    i.classList.remove('err');i.classList.add('glow');
+    setTimeout(function(){
+      document.getElementById('lock').classList.add('out');
+      setTimeout(function(){
+        document.getElementById('lock').style.display='none';
+        document.getElementById('main').classList.add('vis');
+        unlocked=true;
+        spawnJ();initP();tryM();
+        var ab=document.getElementById('abadge');ab.style.display='flex';
+      },1400);
+    },700);
+  } else {
+    i.classList.remove('err');void i.offsetWidth;i.classList.add('err');
+    m.classList.add('on');setTimeout(function(){m.classList.remove('on')},3200);
+  }
+}
+function tryM(){
+  var m=document.getElementById('bgm');m.volume=.15;
+  var p=m.play();if(p)p.then(function(){musicOn=true}).catch(function(){});
+}
+function toggleM(){
+  var m=document.getElementById('bgm'),b=document.getElementById('abadge');
+  if(musicOn){m.pause();musicOn=false;b.textContent='🔇';}
+  else{m.play();musicOn=true;b.textContent='🎵';}
+}
+function spawnJ(){
+  var c=document.getElementById('jc'),s=['🌸','✿','❀','🌺','✦','⋆','·'];
+  for(var i=0;i<26;i++){
+    var j=document.createElement('div');j.className='jf';
+    j.textContent=s[Math.floor(Math.random()*s.length)];
+    j.style.setProperty('--sz',(11+Math.random()*14)+'px');
+    j.style.setProperty('--d',(11+Math.random()*13)+'s');
+    j.style.setProperty('--dl',(Math.random()*11)+'s');
+    j.style.setProperty('--r',((Math.random()>.5?1:-1)*(200+Math.random()*310))+'deg');
+    j.style.left=(Math.random()*100)+'%';c.appendChild(j);
+  }
+}
+function initP(){
+  var cv=document.getElementById('ptcl'),ctx=cv.getContext('2d');
+  var W=cv.width=window.innerWidth,H=cv.height=window.innerHeight;
+  window.addEventListener('resize',function(){W=cv.width=window.innerWidth;H=cv.height=window.innerHeight;});
+  var dots=[];
+  for(var i=0;i<55;i++) dots.push({x:Math.random()*W,y:Math.random()*H,r:.4+Math.random()*1.7,vx:(Math.random()-.5)*.1,vy:-(Math.random()*.16+.04),a:.08+Math.random()*.3,c:Math.random()>.5?'255,45,120':'192,132,252'});
+  (function draw(){
+    ctx.clearRect(0,0,W,H);
+    dots.forEach(function(d){
+      ctx.beginPath();ctx.arc(d.x,d.y,d.r,0,Math.PI*2);
+      ctx.fillStyle='rgba('+d.c+','+d.a+')';ctx.fill();
+      d.x+=d.vx;d.y+=d.vy;
+      if(d.y<-4){d.y=H+4;d.x=Math.random()*W;}
+    });
+    requestAnimationFrame(draw);
+  })();
+}
+var ro=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)x.target.classList.add('rev')})},{threshold:.15});
+document.querySelectorAll('[data-r]').forEach(function(el){ro.observe(el)});
+var fo=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){['fl','fe','fs','fg'].forEach(function(id){document.getElementById(id).classList.add('r')})}})},{threshold:.25});
+fo.observe(document.getElementById('fin'));
+var ly=0,cool=false;
+window.addEventListener('scroll',function(){
+  var y=window.scrollY;
+  if(unlocked&&Math.abs(y-ly)>55&&!cool){document.body.classList.add('pulse');cool=true;setTimeout(function(){document.body.classList.remove('pulse');cool=false},500);}
+  ly=y;
+});
+</script>
+</body>
+</html>
